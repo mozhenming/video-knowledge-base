@@ -1,0 +1,8 @@
+/* 全局交互热区修复（v1.8.4 · 报告#21）
+ * Element Plus 的 el-select placeholder 文本会拦截点击命中（自动化 actionability
+ * 与触控板精确点击毛刺的根源）——pointer-events 穿透后点击落到 select 容器本身，
+ * 交互行为不变但命中目标干净。 */
+.el-select .el-select__placeholder,
+.el-select .el-select__selected-item {
+  pointer-events: none;
+}

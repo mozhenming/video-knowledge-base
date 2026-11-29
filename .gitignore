@@ -1,0 +1,126 @@
+# ===== Python =====
+.venv/
+__pycache__/
+*.py[cod]
+
+# ===== Node =====
+node_modules/
+
+# ===== 运行时数据（红线：绝不入库）=====
+# backend/data/ 含生产数据库（Cookie/API Key 密文）、secret.key（Fernet 密钥）、
+# session.secret、封面、导出、日志。密钥文件一旦入库视为泄露。
+backend/data/
+backend/video/
+backend/exports/
+backend/uploads/
+
+# ===== 编辑器/系统杂项 =====
+Thumbs.db
+desktop.ini
+~$*
+
+# ===== 运行日志 =====
+logs/
+backend/logs/
+
+# ===== DrissionPage 无头浏览器副产物（历史遗留 + 兜底） =====
+# 临时 profile 已显式指到系统 %TEMP%（browser_client.py），正常不再在本目录生成；
+# 以下按 Chromium/Edge profile 特征文件全量兜底，防止误 git add
+Ad Blocking/
+AutoLaunchProtocolsComponent/
+Autofill/
+Breadcrumbs/
+CertificateRevocation/
+component_crx_cache/
+Crashpad/
+CrashpadMetrics*.pma
+Default/
+Domain Actions/
+EADPData Component/
+Edge Data Protection Lists/
+Edge Entity Extraction/
+Edge Notifications/
+Edge Shopping/
+Edge Sidebar/
+Edge Signal Triggers/
+Edge Wallet/
+Edge3pSerp/
+EdgeArbitration/
+EdgeCoupons/
+EdgeLanguageDetectionModel/
+EdgeOptimizationGuideModelsManifest/
+extensions_crx_cache/
+FirstLaunchAfterInstallation/
+FirstPartySetsPreloaded/
+Functional SAN Data/
+GPUPersistentCache/
+GrShaderCache/
+hyphen-data/
+Last Browser
+Last Version
+Local State
+MEIPreload/
+Nurturing/
+OnDeviceHeadSuggestModel/
+OriginTrials/
+PKIMetadata/
+ProvenanceData/
+ProvenanceDataAllowList/
+ProvenanceDataTensors/
+RecoveryImproved/
+Safe Browsing/
+SafetyTips/
+ShaderCache/
+SmartScreen/
+Speech Recognition/
+Subresource Filter/
+Trust Protection Lists/
+TrustTokenKeyCommitments/
+Typosquatting/
+Variations/
+VariationsRuntimeSeedV2
+VariationsSafeSeedV2
+VariationsSeedV2
+Web Notifications Deny List/
+Well Known Domains/
+WidevineCdm/
+WorkspacesNavigationComponent/
+ZxcvbnData/
+
+# ===== 构建产物（O4：不入库）=====
+frontend/dist/
+build/
+dist/
+*.spec.bak
+
+# ===== ASR 模型缓存（144M+ 大文件，绝不入库） =====
+backend/models/
+
+# ===== 测试临时根（.pytest_tmp/，每次测试生成） =====
+backend/.pytest_tmp/
+.pytest_tmp/
+
+# ===== HuggingFace 缓存兜底（已改道 backend/models/，防旧环境残留） =====
+**/hf_cache/
+
+# ===== 统一缓存目录（yt-dlp/jieba 等可再生缓存，设置页一键清理） =====
+backend/cache/
+
+.pytest_cache/
+# 根级运行时目录兜底（正常数据在 backend/ 下）
+data/
+exports/
+uploads/
+
+# ===== 本机配置（含数据目录设置，各机器不同；模板见发行区 vkb.config.example.json） =====
+vkb.config.json
+backend/scripts/_ruff_raw.json
+frontend/public/pet/
+
+# ===== 安装器构建产物（发行物不进 git，移发行区/本地留存） =====
+packaging/Output/
+*.exe
+
+# 构建期产物：演示数据快照（构建前 seed 生成，见 build_installer.bat 注释）
+packaging/demo_snapshot/
+packaging/Output/

@@ -1,0 +1,190 @@
+/* ============================================================
+ * visual.css · 样张回执落地全局层（DESIGN.md §15/§16 第二轮）
+ * 01 背景 / 02 容器 / 03 按钮 / 04C 进度发光 / 10J 键帽
+ * 组件类（Ring/Heat/Trend/Skeleton/Segment/Indeterminate）在各自 SFC 内
+ * ============================================================ */
+
+/* —— 01B · 双层双点顶部光晕（登录页 + 概览页头）—— */
+.hero-glow { position: relative; }
+.hero-glow::before,
+.hero-glow::after {
+  content: ""; position: absolute;
+  pointer-events: none;
+  height: 280px;
+}
+.hero-glow::before {
+  inset: -120px -40px auto -40px;
+  background: radial-gradient(
+    520px circle at 22% 0%,
+    color-mix(in srgb, var(--vkb-primary) 13%, transparent),
+    transparent 64%);
+}
+.hero-glow::after {
+  inset: -160px -40px auto 30%;
+  background: radial-gradient(
+    420px circle at 70% 0%,
+    color-mix(in srgb, var(--vkb-primary-deep) 9%, transparent),
+    transparent 62%);
+}
+
+/* —— 01C · 渐隐点阵（空态 / 知识图谱页底）—— */
+.bg-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--vkb-text-1) 16%, transparent) .8px,
+    transparent .8px);
+  background-size: 18px 18px;
+}
+
+/* —— 01D · 细网格线（向导页底：栅格可视化）—— */
+.bg-grid {
+  background-image:
+    linear-gradient(to right,
+      color-mix(in srgb, var(--vkb-text-1) 7%, transparent) 1px,
+      transparent 1px),
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--vkb-text-1) 7%, transparent) 1px,
+      transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* —— 01E · 极光双球（登录页专属，全站唯一整块动的背景）—— */
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.aurora i {
+  position: absolute; width: 240px; height: 240px;
+  border-radius: 50%; filter: blur(72px);
+  opacity: .8; will-change: transform;
+  mix-blend-mode: screen;
+}
+.aurora .a1 {
+  background: var(--vkb-primary); left: 4%; top: -90px;
+  animation: aurora-drift-1 14s ease-in-out infinite;
+}
+.aurora .a2 {
+  background: var(--vkb-accent-purple); right: 8%; top: -60px;
+  animation: aurora-drift-2 18s ease-in-out infinite;
+}
+@keyframes aurora-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18%, 22%, 0) scale(1.18); }
+}
+@keyframes aurora-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
+  50% { transform: translate3d(-14%, 18%, 0) scale(.94); }
+}
+
+/* —— 01F · 网格渐变（登录页底：双色柔和，纯 CSS 四层 radial）—— */
+.bg-mesh {
+  background:
+    radial-gradient(at 12% 8%,
+      color-mix(in srgb, var(--vkb-primary) 34%, transparent) 0,
+      transparent 50%),
+    radial-gradient(at 88% 18%,
+      color-mix(in srgb, var(--vkb-accent-purple) 28%, transparent) 0,
+      transparent 48%),
+    radial-gradient(at 62% 92%,
+      color-mix(in srgb, #0E9F6E 24%, transparent) 0,
+      transparent 46%),
+    var(--vkb-surface);
+}
+
+/* —— 01G · 颗粒噪点（5.5%，消大色块塑料感；不盖正文）—— */
+.grain::after {
+  content: ""; position: absolute; inset: 0;
+  opacity: .055; mix-blend-mode: multiply;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* —— 02B · 品牌单色描边卡（用户意见5定版：概览采集类操作卡统一描边）——
+   双类选择器压过 ep-override 的 .el-card 基础 border（引入顺序 ep-override 在后） */
+.el-card.card-grad-border,
+.card-grad-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--vkb-surface), var(--vkb-surface)) padding-box,
+    linear-gradient(125deg,
+      var(--vkb-primary),
+      var(--vkb-accent-purple) 55%,
+      #0E9F6E) border-box;
+}
+
+/* —— 02C · 聚光跟随（--mx/--my 由 vSpotlight 指令写入）—— */
+.spot { position: relative; overflow: hidden; }
+.spot::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(240px circle at
+    var(--mx, 50%) var(--my, 30%),
+    color-mix(in srgb, var(--vkb-primary) 15%, transparent),
+    transparent 62%);
+  pointer-events: none;
+}
+
+/* —— 02D · 玻璃浮条（只在彩底上用）—— */
+.glass-chip {
+  background: color-mix(in srgb, var(--vkb-on-primary) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--vkb-on-primary) 34%, transparent);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+}
+
+/* —— 03B · 扫光按钮（低频重动作：导出/生成）—— */
+.sweep { position: relative; overflow: hidden; }
+.sweep::after {
+  content: ""; position: absolute;
+  top: 0; bottom: 0; width: 46%; left: 0;
+  background: linear-gradient(100deg,
+    transparent, color-mix(in srgb, var(--vkb-on-primary) 55%, transparent), transparent);
+  transform: translateX(-140%) skewX(-16deg);
+  transition: transform .62s cubic-bezier(.2, .7, .2, 1);
+  pointer-events: none;
+}
+.sweep:hover::after { transform: translateX(240%) skewX(-16deg); }
+
+/* —— 03C · 磁吸基础（位移由 vMagnet 指令写入）—— */
+.magnet {
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+  will-change: transform;
+}
+
+/* —— 04C · 渐变发光进度填充（概览唯一主进度）—— */
+.pfill-grad {
+  background: linear-gradient(90deg, var(--vkb-primary), var(--vkb-accent-purple));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--vkb-primary) 20%, transparent),
+    0 0 14px color-mix(in srgb, var(--vkb-primary) 34%, transparent);
+}
+
+/* —— 10J · 键帽（等宽 + 底边加宽造立体）——
+   阶段2字号收敛备案特例：11px 键帽尺寸（视觉组件族样张设计值，收 12px 会破坏键帽比例） */
+.kbd {
+  font-family: var(--vkb-font-mono);
+  font-size: 11px; padding: 1px 6px;
+  border: 1px solid var(--vkb-line-2);
+  border-bottom-width: 2px;
+  border-radius: 3px; background: var(--vkb-surface);
+  color: var(--vkb-text-2);
+  white-space: nowrap;
+}
+
+/* —— 观感降级（全站动效统一闸门）—— */
+@media (prefers-reduced-motion: reduce) {
+  /* 降级覆盖：关闭整块动背景与扫光/磁吸——与上文同特异性、靠后定义即赢，无需 important */
+  .aurora .a1, .aurora .a2 { animation: none; }
+  .sweep::after { display: none; }
+  .magnet { transition: none; }
+}
+
+/* —— N13：color-mix 回退（Chrome/Edge <111 时关键视觉降级为实色，不消失）—— */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .bg-mesh { background: linear-gradient(135deg, var(--vkb-primary-soft), var(--vkb-surface)); }
+  .glass-chip { background: rgba(255, 255, 255, .35); border-color: rgba(255, 255, 255, .6); }
+  .hero-glow::before { background: radial-gradient(520px circle at 22% 0%, rgba(var(--vkb-primary-rgb), .13), transparent 64%); }
+  .hero-glow::after { background: radial-gradient(420px circle at 70% 0%, rgba(var(--vkb-primary-rgb), .09), transparent 62%); }
+  .card-grad-border { border-color: var(--vkb-primary); background: var(--vkb-surface); }
+  .spot::before { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--vkb-primary-rgb), .15), transparent 62%); }
+  .pfill-grad { background: var(--vkb-primary); box-shadow: 0 0 14px rgba(var(--vkb-primary-rgb), .34); }
+  .seg-cell, .ind, .sk-row, .health-track { background: var(--vkb-bg-block); }
+  .iconbtn:hover { background: var(--vkb-primary-soft); }
+  .kbd { background: var(--vkb-surface); }
+  .heat .cell { background: var(--vkb-bg-block); }
+}

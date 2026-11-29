@@ -1,0 +1,36 @@
+# ============================================================
+# 预置分类树（PRD 附录 C）
+# 启动时由 folder_service.sync_preset_tree 同步入库（幂等）
+# 用户可在界面增删改；重新出现的节点按 path 去重不重复创建
+# 层级限制：最多 3 级
+# ============================================================
+- name: 社交
+  children:
+    - name: 两性社交
+      children:
+        - name: 搭讪/聊天/约会
+    - name: 公司应酬
+      children:
+        - name: 敬酒/饭局/向上沟通
+    - name: 生活社交
+      children:
+        - name: 朋友相处/人情往来
+- name: 大模型
+  children:
+    - name: Agent 开发知识
+      children:
+        - name: 概念/框架/工具链
+    - name: Agent 面试
+      children:
+        - name: 面试题/项目讲解
+    - name: Agent 实战项目
+      children:
+        - name: 简历投递/自动剪辑/知识库
+- name: 开源工具
+  children:
+    - name: 效率工具
+      children:
+        - name: 办公/自动化/提效
+    - name: 开发工具
+      children:
+        - name: 编程/调试/部署

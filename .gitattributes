@@ -1,0 +1,6 @@
+# bat 脚本必须 CRLF 换行（LF 会导致 cmd 解析错乱）
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# tiktoken BPE 词表是二进制缓存（sha256 校验），禁换行转换防损坏
+packaging/tiktoken-cache/* binary

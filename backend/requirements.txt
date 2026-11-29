@@ -1,0 +1,113 @@
+# ============================================================
+# 视频收藏夹知识库管理器 · 后端依赖清单
+# 固定版本以保证 Windows 单机可复现安装（M0 实测锁定）
+# Python 版本要求：>=3.10（本项目 venv 固定 3.12）
+# ============================================================
+
+# ---- Web 框架与 ORM ----
+Flask==3.1.3
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+SQLAlchemy==2.0.51
+
+# ---- 后台任务（采集异步、健康检查） ----
+APScheduler==3.11.0
+
+# ---- HTTP 客户端（LLM/Embedding/抖音接口/封面下载） ----
+httpx==0.27.2
+
+# ---- 加密（Cookie/API Key Fernet；密码用 Flask 自带 werkzeug 哈希） ----
+cryptography==44.0.0
+
+# ---- 导出（Word/Excel） ----
+python-docx==1.1.2
+openpyxl==3.1.5
+
+# ---- 本地占位封面生成（演示数据） ----
+Pillow==11.0.0
+
+# ---- 配置与预置分类树 ----
+PyYAML==6.0.2
+python-dotenv==1.0.1
+
+# ---- 知识库文档浏览（R4.4：Markdown→HTML 后端渲染） ----
+markdown==3.7.0
+
+# ---- 向量库（与 SQLite 同库文件） ----
+sqlite-vec==0.1.9
+
+# ---- 本地 Embedding onnx 推理（第一轮 B 组：内置找料模型）----
+# 原为 faster-whisper 传递依赖，显式钉版本保证全新安装可复现
+onnxruntime==1.31.0
+tokenizers==0.23.3
+
+# ---- 采集底层 f2（a_bogus 签名 / 接口翻页 / auto-cookie）----
+# f2==0.0.1.7 由 install.bat 单独安装（pip install f2==0.0.1.7 --no-deps）——
+# 其版本钉死与下方 lightrag/mcp 冲突，不能进本清单；其依赖见下方「f2 的运行时依赖」
+
+# ---- FTS5 中文分词（混合检索关键词通道） ----
+jieba==0.42.1
+
+# ---- 学习闭环 FSRS 调度（v1.5 阶段 2；MIT，纯 Python 无 pydantic 约束） ----
+fsrs==6.3.2
+
+# ---- Cookie 一键读取（v4 条1）：CDP 接管浏览器自取 Cookie ----
+# 为什么引入：Chrome 127+ App-Bound Encryption 使 browser_cookie3 无法解密，
+# DrissionPage 走 CDP 让浏览器自己吐 Cookie，是 auto-cookie 失效的可靠替代
+DrissionPage==4.1.0.17
+
+# ---- 测试 ----
+pytest==8.3.4
+rookiepy==0.5.6
+yt-dlp==2026.10.21
+socksio==1.0.0
+pysocks==1.7.1
+youtube-transcript-api==1.2.4
+imageio-ffmpeg==0.6.0
+faster-whisper==1.2.1
+av==18.1.0
+beautifulsoup4==4.12.3
+
+# ---- 知识图谱（2.1：LightRAG 本地实体关系图谱） ----
+lightrag-hku==1.4.7
+
+# ---- 音频抽取（ASR 抽音轨写 wav，services/media_audio.py） ----
+soundfile==0.13.1
+
+# ---- 桌面窗口壳（4.1：launcher.py pywebview 窗口 + pystray 托盘） ----
+pywebview==6.2.1
+pystray==0.19.5
+
+# ---- f2 的运行时依赖（实测兼容版本集） ----
+# 说明：f2==0.0.1.7 自身钉死 pydantic==2.9.* 与 lightrag/mcp（需 pydantic>=2.12）冲突，
+# pip 全量解析必失败。因此 f2 本体由 install.bat 用 `--no-deps` 单独安装，
+# 其依赖在此显式声明为开发实测可跑的版本（f2 的 a_bogus 签名/接口调用实证兼容）。
+aiofiles==24.1.0
+aiosqlite==0.20.0
+babel==2.18.0
+black==24.10.0
+browser-cookie3==0.20.1
+click==8.5.0
+gmssl==3.2.2
+importlib-resources==6.4.5
+jsonpath-ng==1.6.1
+m3u8==3.6.0
+protobuf==5.28.3
+pydantic==2.14.1
+PyExecJS==1.5.1
+pytest-asyncio==0.25.0
+qrcode==8.0
+rich==13.9.3
+websockets==12.0
+websockets-proxy==0.1.2
+
+# MCP 工具集（3.1：官方 SDK 2.x + HTTP 通道运行时）
+mcp>=2.0
+uvicorn>=0.30
+starlette>=0.40
+
+# ---- 可选依赖（按需安装，不影响主流程） ----
+# SenseVoice ASR 引擎（1.1，模型约 254MB 在设置页按需下载）：
+#   pip install sherpa-onnx
+# 打包 Windows exe 用（4.2，普通用户无需）：
+#   pip install pyinstaller

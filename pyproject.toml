@@ -1,0 +1,24 @@
+# -*- coding: utf-8 -*-
+# v1.5 阶段 3 工程加固：ruff 规则（渐进式，第一批）
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["backend"]
+
+[tool.ruff.lint]
+# 第一批：纠错 + import 排序 + bugbear + 简化 + pytest 风格
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF"]
+ignore = [
+    "E501",   # 行长（与现有 100 字风格兼容，不强制）
+    "B008",   # Flask 默认参数模式
+    "SIM105", # contextlib.suppress 对本项目过细
+    # 本项目规约：注释/界面用中文——全角标点（，：（））是故意的，非笔误
+    "RUF001", "RUF002", "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/**" = ["S101", "PLR2004"]
+"backend/scripts/**" = ["T201"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "mcp_server"]

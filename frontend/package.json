@@ -1,0 +1,30 @@
+{
+  "name": "vkb-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "视频收藏夹知识库管理器 · 前端（Vue3 + Element Plus，构建 dist 由 Flask 托管）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:emoji": "python scripts/check_emoji.py src",
+    "verify:tokens": "node scripts/verify_tokens.mjs"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "@lucide/vue": "^1.75.0",
+    "axios": "^1.7.7",
+    "echarts": "^6.1.0",
+    "element-plus": "^2.8.8",
+    "qrcode": "1.5.4",
+    "vue": "^3.5.12",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@vitejs/plugin-vue": "^5.1.4",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.0"
+  }
+}

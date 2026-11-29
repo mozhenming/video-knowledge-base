@@ -1,0 +1,86 @@
+/**
+ * tokens.css —— 全站唯一设计令牌源（DESIGN.md §2 落地）。
+ * 规则：页面样式只许引用 --vkb-* 变量，禁止硬编码 hex（DESIGN.md Don't 2）。
+ * 深色扩展点：未来在 html[data-theme="dark"] 下重定义同名词根即可，页面零改动。
+ * 20261119 明度修正：页面底最暗 → 区块底 → 卡片最白（旧值页面底比区块底亮，是反的，
+ * 三级糊成一片卡片浮不起来——样张库 01A 修正，样张回执采纳；旧值已废弃勿再用）。
+ */
+:root {
+  /* —— 中性三级明度 —— */
+  --vkb-bg-page: #F1F4F9;            /* 页面底（.el-main 背景）· 最暗 */
+  --vkb-bg-block: #E8ECF3;           /* 区块底/表头底/工具条底 · 中间 */
+  --vkb-surface: #FFFFFF;            /* 卡片面 · 最白 */
+  --vkb-line: #E4E7ED;               /* 主分隔线 */
+  --vkb-line-2: #EBEEF5;             /* 次级分隔线（卡内） */
+
+  /* —— 文字四级 —— */
+  --vkb-text-1: #303133;             /* 标题/正文主字 */
+  --vkb-text-2: #606266;             /* 次要正文/标签 */
+  --vkb-text-3: #909399;             /* 辅助说明 */
+  --vkb-text-4: #C0C4CC;             /* 占位/禁用 */
+
+  /* —— 品牌与语义色（附 RGB 便于 rgba 组合）—— */
+  --vkb-primary: #409EFF;
+  --vkb-primary-rgb: 64, 158, 255;
+  --vkb-primary-deep: #337ECC;
+  --vkb-ok: #67C23A;
+  --vkb-ok-rgb: 103, 194, 58;
+  --vkb-warn: #E6A23C;
+  --vkb-warn-rgb: 230, 162, 60;
+  --vkb-bad: #F56C6C;
+  --vkb-bad-rgb: 245, 108, 108;
+  --vkb-info: #909399;
+  --vkb-info-rgb: 144, 147, 153;
+
+  /* —— 语义色 soft 底（tag/徽标「10% 语义色底」配方用）—— */
+  --vkb-primary-soft: #ECF5FF;
+  --vkb-ok-soft: #E6F7F0;
+  --vkb-warn-soft: #FDF3E4;
+  --vkb-bad-soft: #FCECEC;
+
+  /* —— 代码块专用色（文档正文 pre）—— */
+  --vkb-code-bg: #282C34;
+  --vkb-code-fg: #ABB2BF;
+
+  /* —— 遮罩（图片浮层黑幕）—— */
+  --vkb-scrim: rgba(0, 0, 0, 0.55);
+  /* —— 品牌色底上的文字（步骤完成圆/发光徽标白字）—— */
+  --vkb-on-primary: #FFFFFF;
+  /* —— 样张辅助紫（01E 极光球/02B 描边/04C 渐变第二色）—— */
+  --vkb-accent-purple: #7C3AED;
+
+  /* —— 阴影两级 —— */
+  --vkb-shadow-1: 0 1px 4px rgba(20, 40, 80, 0.06);
+  --vkb-shadow-2: 0 4px 16px rgba(20, 40, 80, 0.10);
+
+  /* —— 圆角 —— */
+  --vkb-radius-sm: 6px;              /* 输入框/小控件 */
+  --vkb-radius: 12px;                /* 卡片 */
+  --vkb-radius-lg: 14px;             /* 弹窗 */
+
+  /* —— 间距梯度 —— */
+  --vkb-gap-xs: 8px;
+  --vkb-gap-sm: 12px;
+  --vkb-gap-md: 16px;
+  --vkb-gap-lg: 24px;
+
+  /* —— 字号阶梯（DESIGN.md §3；阶段2挂账A1收敛：num 28→38 对齐概览统计卡实值）—— */
+  --vkb-fs-xs: 12px;                 /* 辅助说明 */
+  --vkb-fs-sm: 13px;                 /* 次要正文 */
+  --vkb-fs-md: 14px;                 /* 正文默认 */
+  --vkb-fs-lg: 15px;                 /* 小标题 */
+  --vkb-fs-xl: 18px;                 /* 卡片标题 */
+  --vkb-fs-num: 38px;                /* 统计大数（概览四卡/学习统计/健康度数字统一走此令牌） */
+
+  /* —— 输入框宽度阶梯（阶段2挂账B6收敛：120/160/200/240/280/320 六档）—— */
+  --vkb-w-input-sm: 120px;
+  --vkb-w-input-md: 160px;
+  --vkb-w-input-lg: 200px;
+  --vkb-w-input-xl: 240px;
+  --vkb-w-input-2xl: 280px;
+  --vkb-w-input-3xl: 320px;
+
+  /* —— 字体（零在线字体，PRD 数据边界）—— */
+  --vkb-font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+  --vkb-font-mono: Consolas, ui-monospace, "Cascadia Code", monospace;
+}

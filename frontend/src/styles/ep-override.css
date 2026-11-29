@@ -1,0 +1,120 @@
+/**
+ * ep-override.css —— Element Plus 全局覆盖，集中一处（DESIGN.md §14）。
+ * 规则：EP 全局覆盖只允许写在这里；组件内 :deep() 仅限本组件私有结构。
+ * 20261119：自 MainLayout.vue <style> 迁入（原散落在布局组件里的全局规则收拢）。
+ */
+
+/* —— EP CSS 变量桥接到 tokens（浅色；深色扩展点=html[data-theme] 重写此处） —— */
+:root {
+  --el-bg-color-page: var(--vkb-bg-page);
+  --el-bg-color: var(--vkb-surface);
+  --el-border-color: var(--vkb-line);
+  --el-border-color-light: var(--vkb-line-2);
+  --el-border-color-lighter: var(--vkb-line-2);
+  --el-text-color-primary: var(--vkb-text-1);
+  --el-text-color-regular: var(--vkb-text-2);
+  --el-text-color-secondary: var(--vkb-text-3);
+  --el-text-color-placeholder: var(--vkb-text-4);
+  --el-fill-color-light: var(--vkb-bg-block);
+  --el-font-family: var(--vkb-font);
+}
+
+/* —— 卡片统一质感（原 MainLayout 全局段迁入）—— */
+.el-card {
+  border-radius: var(--vkb-radius);
+  border: 1px solid var(--vkb-line);
+  box-shadow: var(--vkb-shadow-1);
+  margin-bottom: 20px;
+}
+.el-card__header { padding: 16px 22px; border-bottom: 1px solid var(--vkb-line-2); font-size: 14px; }
+.el-card__body { padding: 20px 22px; }
+
+/* —— 文本截断统一：省略号 + 悬浮可看全文 —— */
+.el-table .cell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* —— 表单标签：允许两行完整展示，不再截断 —— */
+.el-form-item__label { line-height: 1.5; height: auto; min-height: 32px; display: flex; align-items: center; }
+.el-form-item { margin-bottom: 22px; }
+/* 描述性小字独立成行，不与输入框挤在一行 */
+.el-form-item .tip { width: 100%; flex-basis: 100%; margin-top: 6px; }
+
+/* A7：.tip 收编为全局唯一出处——此前 6 个文件各自 scoped 定义（字号/颜色三套），
+   DocsView/GraphView/ProjectDetailView 用了类却没定义实际渲染成黑色正文。
+   组件内同名定义一并删除，此出处为准。 */
+.tip { color: var(--vkb-text-3); font-size: var(--vkb-fs-xs); line-height: 1.6; }
+
+/* N9：长无空格串（短链/路径/堆栈）在 prose 容器溢出被裁——全站统一折行 */
+.msg-body, .answer-text, .wiki-content, .brief-body, .msg-pre-wrap .el-messagebox__message,
+.chat-log, .doc-body, .batch-tip, .tip {
+  overflow-wrap: anywhere;
+}
+
+/* —— 弹窗与抽屉质感 —— */
+.el-dialog { border-radius: var(--vkb-radius-lg); }
+
+/* —— 设置页分组标题（回执 12E=B：粗标题+灰字一行说明）—— */
+.el-divider__text { font-weight: 600; color: var(--vkb-text-1); }
+.el-divider__text .grp-note { font-weight: 400; font-size: 12px; color: var(--vkb-text-3); margin-left: 8px; }
+.el-drawer__header { font-weight: 600; }
+
+/* —— ElMessageBox 结果弹窗换行保留（customClass=msg-pre-wrap 配套，原 App.vue 迁入）—— */
+.msg-pre-wrap .el-messagebox__message { white-space: pre-wrap; }
+
+/* —— Cookie 过期横幅（12D=A el-alert 修复版）：根治文字裁切。
+   裁切真因（浏览器实测实锤）：alert 处于 el-container 纵向 flex 布局中，
+   被 flex-shrink 压到 32px 而内容 60px 居中裁切——flex-shrink:0 恢复自适应高度。 —— */
+.cookie-banner { border-radius: 0; flex-shrink: 0; }
+.cookie-banner .el-alert__content { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.cookie-banner .el-alert__title { white-space: normal; word-break: break-word; line-height: 1.5; }
+
+/* —— 10B · 通知堆叠（样张 A 案：左侧 4px 色条编码状态，不用图标不用 emoji）——
+   滑入 .34s both；EP 逐条弹出天然错峰成「排队」感 */
+.el-message {
+  border: 1px solid var(--vkb-line);
+  border-left-width: 4px;
+  border-left-color: var(--vkb-info);
+  border-radius: 4px;
+  animation: vkb-msg-in .34s both;
+  /* T114.5（20261125）：长报错单行硬截断（"…are" 处切断无省略号）——上限宽度+允许换行 */
+  max-width: min(640px, calc(100vw - 40px));
+}
+.el-message .el-message__content {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.el-message--success { border-left-color: var(--vkb-ok); }
+.el-message--warning { border-left-color: var(--vkb-warn); }
+.el-message--error   { border-left-color: var(--vkb-bad); }
+.el-message--info    { border-left-color: var(--vkb-info); }
+@keyframes vkb-msg-in {
+  /* B-22 修（20261125）：动画绝不碰 transform——EP 居中靠 translate(-50%)，
+     播放期间/结束后覆盖它会让 toast 左边缘钉在 50% 长文右溢出（用户实测）。
+     只做淡入（含 prefers-reduced-motion 兜底为无动画）。 */
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* —— 10G · 模态/抽屉入场（样张 A 案：200-300ms，遮罩 EP 自管，面板位移+淡入）—— */
+.el-dialog { animation: vkb-modal-in .26s cubic-bezier(.2, .8, .2, 1); }
+@keyframes vkb-modal-in {
+  from { opacity: 0; transform: translateY(-14px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+/* 抽屉侧滑由 EP transition 负责，这里只补淡入避免双重 transform 冲突 */
+.el-drawer { animation: vkb-drawer-fade .26s cubic-bezier(.2, .8, .2, 1); }
+@keyframes vkb-drawer-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 降级覆盖：同文件靠后定义即赢 */
+  .el-message, .el-dialog, .el-drawer { animation: none; }
+}
+
+/* 审查#C：按钮内 AppIcon 与文字间距——收编全局。
+   此前 .btn-ic 只定义在 WizardView 的 scoped 块，FoldersView/SettingsAccountTab
+   跨组件使用永远不命中（data-v 隔离），图标紧贴文字（与 DashboardView
+   el-card__body 漏 :deep 同类的静默失效）。 */
+.btn-ic { margin-right: 5px; }
