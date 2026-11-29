@@ -133,7 +133,7 @@ Collected 500+ videos but can't find them when you need them? Video Knowledge Ba
 
 ```bash
 # 1. Clone
-git clone https://github.com/your-username/video-knowledge-base.git
+git clone https://github.com/mozhenming/video-knowledge-base.git
 cd video-knowledge-base
 
 # 2. Install dependencies (Windows)

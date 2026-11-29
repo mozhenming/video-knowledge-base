@@ -133,7 +133,7 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/your-username/video-knowledge-base.git
+git clone https://github.com/mozhenming/video-knowledge-base.git
 cd video-knowledge-base
 
 # 2. 安装依赖（Windows）
